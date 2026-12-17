@@ -1,6 +1,7 @@
 package com.ksianskievis.kaio.SalaoDeBeleza.handler;
 
 import com.ksianskievis.kaio.SalaoDeBeleza.dto.DtoErro;
+import com.ksianskievis.kaio.SalaoDeBeleza.exception.RegraDeNegocioException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -37,6 +38,12 @@ public class GlobalHandler {
 
         DtoErro erro = new DtoErro(e.getName(),e.getMessage());
 
+        return ResponseEntity.badRequest().body(erro);
+    }
+
+    @ExceptionHandler(RegraDeNegocioException.class)
+    public ResponseEntity<DtoErro> handleException(RegraDeNegocioException e) {
+        DtoErro erro = new DtoErro(e.getLocalizedMessage(),e.getMessage());
         return ResponseEntity.badRequest().body(erro);
     }
 }

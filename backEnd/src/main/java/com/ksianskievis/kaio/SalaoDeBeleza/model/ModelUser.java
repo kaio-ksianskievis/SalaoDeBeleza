@@ -9,7 +9,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 
@@ -39,10 +38,10 @@ public class ModelUser implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if(this.cargos == CargosUsuarios.ADMIN ) {
-            return List.of(new SimpleGrantedAuthority("ADMIN"),new SimpleGrantedAuthority("USER"));
+        if(this.cargos == CargosUsuarios.CABELEIREIRA ) {
+            return List.of(new SimpleGrantedAuthority("ROLE_CABELEIREIRA"),new SimpleGrantedAuthority("ROLE_CLIENTE"));
         }else{
-            return List.of(new SimpleGrantedAuthority("USER"));
+            return List.of(new SimpleGrantedAuthority("ROLE_CLIENTE"));
         }
     }
 
