@@ -26,8 +26,4 @@ public class ControllerUser {
         return ResponseEntity.ok(serviceUser.fazerRegister(dtoRegister));
     }
 
-    @GetMapping("/oi")
-    public ResponseEntity<String> kkk(){
-        return ResponseEntity.ok("passou");
-    }
 }

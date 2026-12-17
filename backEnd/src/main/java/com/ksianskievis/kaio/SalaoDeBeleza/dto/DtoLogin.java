@@ -3,9 +3,9 @@ package com.ksianskievis.kaio.SalaoDeBeleza.dto;
 import jakarta.validation.constraints.*;
 
 public record DtoLogin(
-        @NotNull @NotBlank
+        @NotNull() @NotBlank()
         String email,
-        @NotNull @NotNull
+        @NotNull @NotBlank()
         String senha
 ) {
     public DtoLogin(String email, String senha) {

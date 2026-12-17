@@ -29,7 +29,7 @@ public class SecurityFilter extends OncePerRequestFilter {
         String token = recoverToken(request);
         if(token != null){
             String email = jwtService.validateToken(token);
-            if(email != null){
+            if(email != null && !email.isBlank()){
                 UserDetails user = repositoryUser.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado!"));
                 var auth = new UsernamePasswordAuthenticationToken(user,null,user.getAuthorities());
                 SecurityContextHolder.getContext().setAuthentication(auth);

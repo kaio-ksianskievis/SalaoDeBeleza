@@ -15,10 +15,10 @@ public class JwtService {
 
     @Value("${jwt.secret.key}")
     private String key;
-    private Instant tempo = Instant.now().plusSeconds(7200);
 
     public String generateToken(ModelUser user) {
         try {
+            Instant tempo = Instant.now().plusSeconds(7200);
             Algorithm algorithm = Algorithm.HMAC256(key);
             return JWT
                     .create()
